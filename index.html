@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Yuyu&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Bebas+Neue&family=Share+Tech&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <title>First web!!</title>
+  <style>
+    body {  
+      margin: 0;
+      background-color: #EDEDCE;
+    }
+    .header {
+      background-color: #629FAD;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+      font-family: "Yuyu", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+
+    }
+
+    .logo {
+      width: 100px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .logo:hover{
+    width: 110px;
+    background-color: #EDEDCE;
+    }
+    .header-link a {
+      color: white;
+      padding: 5px 25px;
+      text-decoration: none;
+      border-radius: 15px;
+      letter-spacing: 1px;
+    }
+    .header-link a:hover {
+      background-color: #EDEDCE;
+      color: black;
+    }
+    .header-link button {
+      background-color: #EDEDCE;
+      color: black;
+      border-radius: 20px;
+      padding: 6px 10px;
+      margin-left: 4px;
+      width: 100px;
+      border: 0;
+      letter-spacing: 1px;
+      font-family: "Bebas Neue", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .header-link button:hover {
+      color: black;
+      background-color: #fff4e1;
+      border: none;
+      width: 200px;
+      height: 50px;
+      margin-right: 0;
+    }
+    .page {
+      background-color: #629FAD;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 50px;
+      color: white;
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      border-radius: 0 0 110px 110px;
+      text-align: center;
+      
+    }
+    .page button {
+      width: 200px;
+      height: 50px;
+      border-radius: 50px;
+      border: none;
+      background-color: #EDEDCE;
+      color: black;
+      margin-top: 40px;
+      font-size: 40px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-family: "Yuyu", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      margin-bottom: 200px;
+      margin-top: 100px;
+    }
+    .page button:hover {
+      color: black;
+      background-color: #fff4e1;
+      border: none;
+      cursor: pointer;
+      margin-right: 0;
+      scale: 1.1;
+    }
+
+    .page span {
+      font-size: 30px;
+      font-weight: 700;
+     
+    }
+    .floater {
+      position: fixed;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 40px;
+      pointer-events: none;
+      animation: floatUp 4s ease-out forwards;
+      z-index: 9999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        bottom: -100px;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateX(30px) rotate(5deg);
+      }
+      75% {
+        transform: translateX(-20px) rotate(-3deg);
+      }
+      100% {
+        bottom: 110vh;
+        opacity: 0;
+        transform: translateX(10px) rotate(2deg);
+      }
+    }
+    .center-nothing {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: "Archivo Black", sans-serif;
+      font-size: 150px;
+      color: #EDEDCE;
+      text-shadow: 4px 4px 0px #000000, 6px 6px 0px rgba(0,0,0,0.1);
+      animation: pulseSize 2s ease-in-out infinite;
+      z-index: 9998;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .center-nothing.show {
+      opacity: 1;
+    }
+
+    @keyframes pulseSize {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.3);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+   
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img class="logo" src="logo.png" alt="Logo" />
+    <div class="header-link">
+      <a href="text.html">Nothing</a>
+      <a href="#">Nothing</a>
+      <a href="#">Nothing</a>
+      <a href="#">Nothing</a>
+      <a href="#">Nothing</a>
+      <a href="#">Nothing</a>
+      <a href="#">Nothing</a>
+      <a href="#">Nothing</a>
+      <a href="#">Nothing</a>
+      <a href="#">Nothing</a>
+      <button>Nothing</button>
+    </div>
+  </div>
+  <div class="page">
+    <div>
+      <span>Welcome to Sasa Breaking News AGAIN AND AGAIN!!</span>
+      <h1>We are revealing today..........</h1>
+    
+      <p> </p>
+      <button id="revealBtn">reveal</button>
+    </div>
+    
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEEAD', '#D4A5A5', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71', '#F39C12', '#1ABC9C', '#E91E63', '#00BCD4', '#8BC34A'];
+    const btn = document.getElementById('revealBtn');
+
+    btn.addEventListener('click', () => {
+      const centerEl = document.createElement('div');
+      centerEl.className = 'center-nothing';
+      centerEl.textContent = 'Nothing';
+      document.body.appendChild(centerEl);
+      
+      void centerEl.offsetWidth;
+      centerEl.classList.add('show');
+
+      for (let i = 0; i < 15; i++) {
+        const el = document.createElement('span');
+        el.className = 'floater';
+        el.textContent = 'Nothing';
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.left = Math.random() * 85 + 5 + 'vw';
+        el.style.animationDelay = (Math.random() * 1.5) + 's';
+        el.style.fontSize = (Math.random() * 30 + 25) + 'px';
+        document.body.appendChild(el);
+
+        el.addEventListener('animationend', () => {
+          el.remove();
+        });
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'revealed!';
+    });
+  </script>
+</body>
+</html>
